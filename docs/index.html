@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-ovm — Orthogonal Variability Models (OVM / ISO 26550) for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Orthogonal Variability Models (Pohl, Böckle & van der Linden, 2005; ISO/IEC 26550) with Variation Points, Variants, mandatory/optional/alternative [min..max] dependencies, and requires/excludes constraints for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-ovm/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-ovm/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-ovm icon">
+        <span>ModelTeX<span class="suffix">-ovm</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#quickref">Quick Reference</a>
+        <a href="#references">References</a>
+        <a href="https://github.com/xexeo/ModelTeX-ovm">GitHub</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-ovm logo"></div>
+        <div class="badges">
+          <span class="badge">In development · v0.1.0-dev</span>
+          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge">Pohl et al. (2005) · ISO/IEC 26550</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+        </div>
+        <h1>Orthogonal Variability Models (OVM) in LaTeX &amp; TikZ</h1>
+        <p class="lead">Model Software Product Line variability orthogonally from base artifacts using <strong>Pohl, Böckle &amp; van der Linden's OVM</strong> (ISO/IEC 26550) — mandatory/optional Variation Point triangles, Variant rectangles, <code>[min..max]</code> alternative-choice arcs, and <code>requires</code>/<code>excludes</code> constraints — over <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-ovm">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (soon)</a>
+          <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Planned Architecture &amp; Scope</h2>
+        <p class="sec-sub">Currently in active implementation following the ModelTeX literate programming standard (<code>modeltex-ovm.dtx</code>).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Variability Elements</span>
+            <h3>Variation Points &amp; Variants</h3>
+            <p>Filled/solid triangles for mandatory Variation Points, hollow triangles for optional Variation Points, Variant rectangles, and base-artifact traceability nodes.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Dependencies &amp; Constraints</span>
+            <h3>Mandatory, Optional, Choice &amp; Cross-Links</h3>
+            <p>Solid mandatory links, dashed optional links, <code>[min..max]</code> alternative-choice arcs, plus dashed <code>requires</code> and <code>excludes</code> constraint arrows.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1</span>
+            <h3>Print-Ready Monochrome &amp; Verification</h3>
+            <p>Built on <code>modeltex-base</code> with local/global styling, pure black-and-white <code>[monochrome]</code> output, and dual-engine tests.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference (Planned API)</h2>
+        <p class="sec-sub">Environment: <code>\begin{ovmdiagram}[options] ... \end{ovmdiagram}</code>. Final command reference and compiled examples will be published with <code>v0.1.0</code>.</p>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">References, Standards &amp; Tools</h2>
+        <p class="sec-sub">Foundational Software Product Line Engineering literature, ISO standard, and complementary ModelTeX packages.</p>
+        <ul>
+          <li><a href="https://doi.org/10.1007/3-540-28901-1" target="_blank" rel="noopener">Pohl, K., Böckle, G., &amp; van der Linden, F. (2005). Software Product Line Engineering: Foundations, Principles and Techniques. Springer (DOI: 10.1007/3-540-28901-1)</a></li>
+          <li><a href="https://www.iso.org/standard/69529.html" target="_blank" rel="noopener">ISO/IEC 26550:2015 — Reference Model for Product Line Engineering and Management (no DOI)</a></li>
+          <li><a href="https://xexeo.github.io/ModelTeX-feature/" target="_blank" rel="noopener">ModelTeX-feature — FODA / FeatureIDE Feature Models (complementary SPL package)</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>modeltex-ovm — Orthogonal Variability Models (OVM / ISO 26550) for LaTeX &amp; TikZ</title>
-  <meta name="description" content="Orthogonal Variability Models (Pohl, Böckle & van der Linden, 2005; ISO/IEC 26550) with Variation Points, Variants, mandatory/optional/alternative [min..max] dependencies, and requires/excludes constraints for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
+  <meta name="description" content="Orthogonal Variability Models (Pohl, Böckle &amp; van der Linden, 2005; ISO/IEC 26550) with Variation Points, Variants, mandatory/optional/alternative [min..max] dependencies, and requires/excludes constraints for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-ovm/">
   <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-ovm/pt/">
@@ -20,9 +20,10 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
         <a href="#quickref">Quick Reference</a>
         <a href="#references">References</a>
-        <a href="https://github.com/xexeo/ModelTeX-ovm">GitHub</a>
+        <a href="manual.pdf">Manual PDF</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         <span class="lang-switch" aria-label="Language">
           <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
@@ -37,16 +38,16 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-ovm logo"></div>
         <div class="badges">
-          <span class="badge">In development · v0.1.0-dev</span>
-          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
           <span class="badge">Pohl et al. (2005) · ISO/IEC 26550</span>
           <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
         </div>
         <h1>Orthogonal Variability Models (OVM) in LaTeX &amp; TikZ</h1>
-        <p class="lead">Model Software Product Line variability orthogonally from base artifacts using <strong>Pohl, Böckle &amp; van der Linden's OVM</strong> (ISO/IEC 26550) — mandatory/optional Variation Point triangles, Variant rectangles, <code>[min..max]</code> alternative-choice arcs, and <code>requires</code>/<code>excludes</code> constraints — over <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <p class="lead">Model Software Product Line variability orthogonally from base artifacts using <strong>Pohl, Böckle &amp; van der Linden's OVM</strong> (ISO/IEC 26550:2015) — mandatory/optional Variation Point triangles, Variant rectangles, <code>[min..max]</code> alternative-choice arcs, artifact traceability links, <code>requires</code>/<code>excludes</code> constraints, and pure black-and-white <code>[monochrome]</code> output — over <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-ovm">GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Manual (soon)</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual (PDF)</a>
           <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
@@ -55,36 +56,72 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Planned Architecture &amp; Scope</h2>
-        <p class="sec-sub">Currently in active implementation following the ModelTeX literate programming standard (<code>modeltex-ovm.dtx</code>).</p>
+        <h2 class="sec-title">Complete OVM Vocabulary over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-ovm.dtx</code>) with a 5-test executable verification suite on both pdfLaTeX and LuaLaTeX.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Variability Elements</span>
-            <h3>Variation Points &amp; Variants</h3>
-            <p>Filled/solid triangles for mandatory Variation Points, hollow triangles for optional Variation Points, Variant rectangles, and base-artifact traceability nodes.</p>
+            <h3>Variation Points, Variants &amp; Artifacts</h3>
+            <p><code>\OVMVariationPoint</code> upright triangles (<code>mandatory</code> filled vs. <code>optional</code> hollow, with <code>label pos=above|below|left|right|inside</code>), <code>\OVMVariant</code> rectangles, and dashed <code>\OVMArtifact</code> nodes.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Dependencies &amp; Constraints</span>
-            <h3>Mandatory, Optional, Choice &amp; Cross-Links</h3>
-            <p>Solid mandatory links, dashed optional links, <code>[min..max]</code> alternative-choice arcs, plus dashed <code>requires</code> and <code>excludes</code> constraint arrows.</p>
+            <span class="pill-tag">Dependencies &amp; Choices</span>
+            <h3>Mandatory, Optional &amp; <code>[min..max]</code> Arcs</h3>
+            <p>Solid <code>\OVMMandatory</code> links, dashed <code>\OVMOptional</code> links, and <code>\OVMChoice[card={[min..max]}]</code> curved alternative-choice arcs with automatic angular span and badge placement.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">OMG DD 1.1</span>
-            <h3>Print-Ready Monochrome &amp; Verification</h3>
-            <p>Built on <code>modeltex-base</code> with local/global styling, pure black-and-white <code>[monochrome]</code> output, and dual-engine tests.</p>
+            <span class="pill-tag">OMG DD 1.1 &amp; Traceability</span>
+            <h3>Constraints, Ports &amp; Monochrome</h3>
+            <p>Dashed <code>\OVMRequires</code> and <code>\OVMExcludes</code> arrows, dotted <code>\OVMArtifactLink</code> traceability, <code>\ModelTeXSetStyle</code> restyling, semantic ports, and strict B&amp;W <code>[monochrome]</code> output.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickref">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Quick Reference (Planned API)</h2>
-        <p class="sec-sub">Environment: <code>\begin{ovmdiagram}[options] ... \end{ovmdiagram}</code>. Final command reference and compiled examples will be published with <code>v0.1.0</code>.</p>
+        <h2 class="sec-title">Rendered OVM Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone sources in <code>examples/</code> on both pdfLaTeX and LuaLaTeX and rendered at 180 DPI.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Payment SPL · Choices &amp; Constraints</span>
+            <h3>E-Commerce Payment OVM</h3>
+            <div class="fig"><img src="ex-payment-ovm.png" alt="Payment SPL Orthogonal Variability Model"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Base Artifacts · Dotted Traceability</span>
+            <h3>Orthogonal Artifact Traceability</h3>
+            <div class="fig"><img src="ex-artifact-trace.png" alt="OVM traceability to Requirement, Component, Use Case, and Test Case artifacts"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome · Print-Ready</span>
+            <h3>Pure Black-and-White OVM (<code>\begin{ovmdiagram}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white Orthogonal Variability Model"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="references">
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference &amp; Build</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Wrap variability declarations in <code>\begin{ovmdiagram}[options] ... \end{ovmdiagram}</code>:</p>
+        <pre><code>\OVMVariationPoint[at={(x,y)},mandatory|optional,label pos=above|below|left|right|inside]{id}{Label}
+\OVMVariant[at={(x,y)},mandatory|optional]{id}{Label}
+\OVMArtifact[at={(x,y)}]{id}{Label}
+\OVMMandatory{vp}{v}            \OVMOptional{vp}{v}
+\OVMChoice[card={[1..1]}]{vp}{v1,v2,...}
+\OVMRequires[route=curved,bend=-26]{src}{dst}
+\OVMExcludes[route=curved,bend=-26]{src}{dst}
+\OVMArtifactLink{v}{artifact}</code></pre>
+        <pre><code>latex -interaction=nonstopmode -halt-on-error modeltex-ovm.ins
+pdflatex -interaction=nonstopmode -halt-on-error modeltex-ovm-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-ovm-tests.tex
+lualatex -interaction=nonstopmode -halt-on-error modeltex-ovm.dtx</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
       <div class="wrap">
         <h2 class="sec-title">References, Standards &amp; Tools</h2>
         <p class="sec-sub">Foundational Software Product Line Engineering literature, ISO standard, and complementary ModelTeX packages.</p>
